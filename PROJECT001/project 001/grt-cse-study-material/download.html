@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Download Study Material - GRT CSE DEPARTMENT STUDY MATERIAL</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header>
+        <h1>GRT CSE DEPARTMENT STUDY MATERIAL</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="upload.html">Upload</a>
+            <a href="download.html">Download</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Available Study Materials</h2>
+        <ul id="filesList">Loading files...</ul>
+    </div>
+
+    <script>
+        const filesList = document.getElementById('filesList');
+
+        async function fetchFiles() {
+            try {
+                const response = await fetch('http://localhost:3000/files-list');
+                const files = await response.json();
+
+                if (files.length === 0) {
+                    filesList.innerHTML = '<li>No files available.</li>';
+                    return;
+                }
+
+                filesList.innerHTML = '';
+                files.forEach(file => {
+                    const li = document.createElement('li');
+                    const link = document.createElement('a');
+                    link.href = `http://localhost:3000/files/${file}`;
+                    link.textContent = file;
+                    link.download = file;
+                    li.appendChild(link);
+                    filesList.appendChild(li);
+                });
+            } catch (error) {
+                filesList.innerHTML = '<li>Error loading files.</li>';
+            }
+        }
+
+        fetchFiles();
+    </script>
+</body>
+
+</html>
